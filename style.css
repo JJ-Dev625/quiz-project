@@ -1,0 +1,128 @@
+/* Reset de base pour éviter les marges bizarres */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1a1a2e; /* Bleu très foncé, style Demon Slayer */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+.logo-container {
+    display: flex;
+    justify-content: center; /* Centre le logo horizontalement */
+    margin-bottom: 10px;
+}
+
+.logo {
+    width: 100%;       /* Prend toute la largeur du conteneur... */
+    max-width: 250px;  /* ...mais ne dépasse jamais 250px */
+    height: auto;      /* Garde les proportions de l'image (pas de déformation) */
+    filter: drop-shadow(0px 0px 8px rgba(233, 69, 96, 0.5)); /* Optionnel : petite lueur rouge */
+}
+
+
+
+.quiz-container {
+    width: 100%;
+    max-width: 400px; /* On limite la largeur pour que ça reste "mobile" */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #e94560; /* Rouge rappelant le feu/sang */
+    margin-bottom: 10px;
+}
+
+/* La barre de progression */
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #16213e;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+
+.progress {
+    width: 30%; /* On changera ça en JS plus tard */
+    height: 100%;
+    background-color: #e94560;
+}
+
+
+/* Zone des options : LE FLEXBOX MOBILE */
+.options-container {
+    display: flex;
+    flex-direction: column; /* Tout l'un au-dessus de l'autre */
+    gap: 15px;
+    margin-top: 20px;
+}
+
+
+.option-btn {
+    background-color: #0f3460;
+    color: white;
+    border: 2px solid #e94560;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option-btn:active {
+    background-color: #e94560; /* Effet au clic sur mobile */
+}
+
+footer {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Animation de célébration (Zoom et rotation légère) */
+@keyframes celebrate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1) rotate(2deg); }
+    100% { transform: scale(1); }
+}
+
+/* Animation d'encouragement (Léger tremblement) */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.final-card {
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.perfect-score {
+    background-color: #ffd700; /* Or */
+    color: #1a1a2e;
+    animation: celebrate 0.5s ease infinite; /* L'animation tourne en boucle */
+    border: 5px solid #fff;
+}
+
+.try-again {
+    background-color: #16213e;
+    border: 2px dashed #e94560;
+    animation: shake 0.4s ease-in-out;
+}
+
+
